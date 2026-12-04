@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slack Alert Mockup - CAM-482</title>
+    <style>
+        body { font-family: Slack's Lato, sans-serif; background: #f8f8f8; padding: 20px; }
+        .slack-message { background: white; border: 1px solid #ddd; border-radius: 8px; max-width: 500px; padding: 16px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .header { display: flex; align-items: center; margin-bottom: 12px; }
+        .bot-icon { width: 36px; height: 36px; background: #36c5f0; border-radius: 4px; margin-right: 12px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; }
+        .title { font-weight: 600; color: #1d1c1d; }
+        .content { color: #1d1c1d; line-height: 1.4; }
+        .alert-box { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px; margin: 12px 0; border-radius: 4px; }
+        .meta { font-size: 12px; color: #616061; margin-top: 8px; }
+        .button { background: #007a5a; color: white; padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer; margin-top: 8px; }
+    </style>
+</head>
+<body>
+    <h2>Self-Contained Slack Alert Mockup</h2>
+    <div class="slack-message">
+        <div class="header">
+            <div class="bot-icon">📉</div>
+            <div>
+                <div class="title">CAM-482 Alert Bot</div>
+                <div style="font-size:12px;color:#616061;">11:19 AM</div>
+            </div>
+        </div>
+        <div class="content">
+            <strong>🚨 High Confidence Detection</strong><br>
+            <div class="alert-box">
+                <strong>Camera:</strong> cam-01<br>
+                <strong>Object:</strong> person<br>
+                <strong>Confidence:</strong> 0.92 (threshold: 0.75)<br>
+                <strong>Time:</strong> 2026-12-04 11:19:30
+            </div>
+            <em>Per-camera limit: 3/hr | Hysteresis: 10min cooldown active</em>
+        </div>
+        <button class="button">Acknowledge Alert</button>
+        <div class="meta">Sent via CAM-482 prototype • #alerts</div>
+    </div>
+</body>
+</html>
