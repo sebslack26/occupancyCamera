@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CAM-481 Slack Alert Mockup</title>
+    <style>
+        body { font-family: Slack's Lato, sans-serif; background: #f8f8f8; padding: 20px; }
+        .slack-message { background: white; border: 1px solid #ddd; border-radius: 8px; padding: 16px; max-width: 600px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .header { color: #e01e5a; font-weight: bold; }
+        .zone { margin: 8px 0; }
+    </style>
+</head>
+<body>
+    <div class="slack-message">
+        <div class="header">🚨 CAM-481 Alert: High Occupancy Detected</div>
+        <p>Zone <strong>A</strong> has exceeded the threshold of 10 people (current: 12).</p>
+        <div class="zone">Zone A: 12</div>
+        <div class="zone">Zone B: 5</div>
+        <div class="zone">Zone C: 8</div>
+        <p><em>Debounce active - next alert possible in 30s</em></p>
+        <small>Simulated at 2026-12-04 10:07</small>
+    </div>
+</body>
+</html>
