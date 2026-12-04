@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Slack Alert Mockup - CAM-481</title>
+<style>
+body { font-family: Slack's Lato, sans-serif; background: #f8f8f8; }
+.slack-message { max-width: 600px; margin: 40px auto; background: white; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+.header { background: #e01e5a; color: white; padding: 12px 16px; border-radius: 8px 8px 0 0; font-weight: bold; }
+.content { padding: 16px; }
+.alert-title { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+.zone-info { background: #f4f4f4; padding: 12px; border-radius: 4px; margin: 8px 0; }
+.footer { font-size: 12px; color: #666; margin-top: 16px; }
+</style>
+</head>
+<body>
+<div class="slack-message">
+  <div class="header">
+    🚨 Zone Alert - CAM-481
+  </div>
+  <div class="content">
+    <div class="alert-title">High occupancy detected in Zone A</div>
+    <p>Current count: <strong>15</strong> (threshold: 10)</p>
+    <div class="zone-info">
+      <strong>Zone A:</strong> 15 people<br>
+      <strong>Zone B:</strong> 4 people<br>
+      <strong>Zone C:</strong> 7 people<br>
+    </div>
+    <p>Debounce confirmed after 3 consecutive readings.</p>
+    <div class="footer">
+      Triggered at 2026-12-04 10:07 GMT+01:00 | <a href="#">View Dashboard</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>
