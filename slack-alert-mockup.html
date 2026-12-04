@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Slack Alert Mockup - CAM-482</title>
+  <style>
+    body { font-family: Slack's Lato, sans-serif; background: #f8f8f8; padding: 20px; }
+    .slack-message { background: white; border: 1px solid #ddd; border-radius: 8px; padding: 16px; max-width: 500px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    .header { display: flex; align-items: center; margin-bottom: 12px; }
+    .avatar { width: 36px; height: 36px; background: #36c5f0; border-radius: 4px; margin-right: 12px; }
+    .title { font-weight: 600; color: #1d1c1d; }
+    .alert { color: #e01e5a; font-weight: bold; }
+    .details { color: #616061; font-size: 14px; line-height: 1.5; }
+    .camera { background: #f2f2f2; padding: 8px; border-radius: 4px; margin: 8px 0; }
+  </style>
+</head>
+<body>
+  <h1>CAM-482 Slack Alert Mockup</h1>
+  <div class="slack-message">
+    <div class="header">
+      <div class="avatar"></div>
+      <div>
+        <span class="title">Camera Alert Bot</span> <span style="color:#616061;">[4:19 PM]</span><br>
+        <span class="alert">🚨 High Confidence Detection Alert</span>
+      </div>
+    </div>
+    <div class="details">
+      Camera: <strong>cam-01</strong><br>
+      Confidence: <strong>92%</strong> (threshold: 80%)<br>
+      Detected: Person with weapon<br>
+      Timestamp: 2026-12-04 17:19:00<br>
+      <div class="camera">Per-camera limit: 2/5 used • Hysteresis cooldown active</div>
+    </div>
+    <div style="margin-top:12px; font-size:13px; color:#1264a3;">View live feed →</div>
+  </div>
+</body>
+</html>
