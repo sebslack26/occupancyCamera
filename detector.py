@@ -1,39 +1,41 @@
 import time
 
-class ZoneConfig:
-    def __init__(self, limit, confidence_threshold=0.5):
-        self.limit = limit
+class CameraAnomalyDetector:
+    def __init__(self, confidence_threshold=0.75, per_camera_limit=10, hysteresis_window=3):
         self.confidence_threshold = confidence_threshold
+        self.per_camera_limit = per_camera_limit
+        self.hysteresis_window = hysteresis_window
+        self.camera_states = {}  # camera_id -> {'count': int, 'recent_confidences': list}
 
-class AlertManager:
-    def __init__(self, debounce_seconds=60):
-        self.debounce_seconds = debounce_seconds
-        self.last_alert_time = {}
-        self.alert_active = {}
-
-    def should_alert(self, zone_id, count, config, timestamp=None):
+    def process_event(self, camera_id, confidence, timestamp=None):
         if timestamp is None:
             timestamp = time.time()
-        # Filter low-confidence detections (low-light fix)
-        if isinstance(count, (list, tuple)):
-            effective_count = sum(1 for det in count if det >= config.confidence_threshold)
-        else:
-            effective_count = count
-        if effective_count > config.limit:
-            if zone_id not in self.last_alert_time or timestamp - self.last_alert_time.get(zone_id, 0) > self.debounce_seconds:
-                self.last_alert_time[zone_id] = timestamp
-                self.alert_active[zone_id] = True
-                return True
-        elif self.alert_active.get(zone_id, False) and effective_count < 0.9 * config.limit:
-            self.alert_active[zone_id] = False
-            return False  # clear alert (hysteresis)
-        return False
+        
+        if camera_id not in self.camera_states:
+            self.camera_states[camera_id] = {'count': 0, 'recent_confidences': []}
+        
+        state = self.camera_states[camera_id]
+        
+        # Apply confidence threshold
+        if confidence < self.confidence_threshold:
+            state['recent_confidences'] = []
+            return False
+        
+        # Hysteresis: require consecutive high confidence
+        state['recent_confidences'].append(confidence)
+        if len(state['recent_confidences']) > self.hysteresis_window:
+            state['recent_confidences'].pop(0)
+        
+        if len(state['recent_confidences']) < self.hysteresis_window or min(state['recent_confidences']) < self.confidence_threshold:
+            return False
+        
+        # Per-camera limit
+        if state['count'] >= self.per_camera_limit:
+            return False
+        
+        state['count'] += 1
+        state['recent_confidences'] = []  # reset after alert
+        return True
 
-# Unit tests for low-light case
-def test_low_light_low_confidence():
-    config = ZoneConfig(limit=10, confidence_threshold=0.5)
-    manager = AlertManager()
-    # Low confidence detections ignored
-    low_conf_dets = [0.3, 0.4, 0.6, 0.7]  # only 2 >= 0.5
-    assert not manager.should_alert("zone1", low_conf_dets, config)
-    print("Low-light test passed")
+    def get_stats(self):
+        return {cam: {'alerts': s['count']} for cam, s in self.camera_states.items()}
