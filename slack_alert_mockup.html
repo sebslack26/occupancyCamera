@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Slack Alert Mockup - AC-2</title>
+    <style>
+        body { font-family: Slack's Lato, sans-serif; background: #1a1d21; color: #d1d2d3; padding: 20px; }
+        .slack-message { background: #222529; border-radius: 8px; padding: 16px; max-width: 600px; border-left: 4px solid #e01e5a; }
+        .header { display: flex; align-items: center; margin-bottom: 8px; }
+        .avatar { width: 36px; height: 36px; background: #e01e5a; border-radius: 4px; margin-right: 8px; }
+        .title { font-weight: bold; color: #fff; }
+        .timestamp { color: #888; font-size: 12px; margin-left: 8px; }
+        .content { line-height: 1.4; }
+        .alert-details { background: #2c2f33; padding: 12px; border-radius: 4px; margin-top: 12px; font-size: 13px; }
+        .metric { display: inline-block; margin-right: 16px; }
+        .metric-label { color: #888; font-size: 11px; }
+        .metric-value { font-weight: 600; color: #fff; }
+    </style>
+</head>
+<body>
+    <h2>Self-Contained Slack Alert Mockup</h2>
+    <div class="slack-message">
+        <div class="header">
+            <div class="avatar"></div>
+            <span class="title">Security Alert Bot</span>
+            <span class="timestamp">4:45 PM</span>
+        </div>
+        <div class="content">
+            🚨 <strong>High-confidence detection on Camera 01</strong><br>
+            Motion detected with 92% confidence. Alert triggered after hysteresis check.
+        </div>
+        <div class="alert-details">
+            <div class="metric"><span class="metric-label">Camera</span><br><span class="metric-value">cam1</span></div>
+            <div class="metric"><span class="metric-label">Confidence</span><br><span class="metric-value">0.92</span></div>
+            <div class="metric"><span class="metric-label">Alerts today</span><br><span class="metric-value">3/10</span></div>
+            <div class="metric"><span class="metric-label">Hysteresis</span><br><span class="metric-value">Passed (5m ago)</span></div>
+        </div>
+        <div style="margin-top: 12px; font-size: 12px; color: #888;">
+            Threshold: 0.8 | Per-camera limit: 10/hr | Hysteresis: 300s
+        </div>
+    </div>
+</body>
+</html>
