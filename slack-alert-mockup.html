@@ -4,11 +4,15 @@
     <title>Slack Alert Mockup - CAM-482</title>
     <style>
         body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: #eaeded;
-            color: #0f1111;
+            font-family: "Amazon Ember", "Helvetica Neue", Arial, sans-serif;
+            background: #0f171e;
+            color: #ffffff;
             margin: 0;
             padding: 24px;
+        }
+        h1 {
+            font-size: 20px;
+            color: #ffffff;
         }
         .frame {
             max-width: 760px;
@@ -16,11 +20,12 @@
         }
         .slack-message {
             max-width: 620px;
-            background: #ffffff;
-            border: 1px solid #d5d9d9;
-            border-radius: 8px;
+            background: #1a242f;
+            border: 1px solid #2c3a47;
+            border-top: 3px solid #00a8e1;
+            border-radius: 10px;
             padding: 18px;
-            box-shadow: 0 1px 3px rgba(15, 17, 17, 0.1);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
         }
         .header {
             display: flex;
@@ -28,80 +33,95 @@
             margin-bottom: 14px;
         }
         .bot-icon {
-            width: 36px;
-            height: 36px;
-            background: linear-gradient(180deg, #232f3e 0%, #131a22 100%);
-            border-radius: 6px;
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #00a8e1 0%, #0b2a45 100%);
+            border: 1px solid #2c3a47;
+            border-radius: 8px;
             margin-right: 12px;
             position: relative;
         }
         .bot-icon::after {
             content: "";
             position: absolute;
-            width: 18px;
-            height: 3px;
-            border-radius: 2px;
-            background: #ff9900;
-            left: 9px;
-            top: 16px;
+            left: 16px;
+            top: 12px;
+            border-left: 16px solid #ffffff;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
         }
         .alert-title {
             font-size: 16px;
             font-weight: 700;
-            color: #111111;
+            color: #ffffff;
             margin: 0;
         }
         .meta {
             font-size: 12px;
-            color: #565959;
+            color: #aab7c4;
             margin-top: 2px;
         }
         .alert-body {
             font-size: 14px;
             line-height: 1.5;
-            color: #0f1111;
+            color: #e6edf3;
         }
         .alert-body p {
             margin: 0 0 8px;
         }
+        .alert-body strong {
+            color: #ffffff;
+        }
         .alert-chip {
             display: inline-block;
             margin-top: 6px;
-            background: #f0f2f2;
-            border: 1px solid #d5d9d9;
-            border-radius: 999px;
+            background: #0b2a45;
+            border: 1px solid #00a8e1;
+            border-radius: 4px;
             padding: 3px 10px;
             font-size: 12px;
-            color: #37475a;
+            font-weight: 700;
+            color: #7fd8f7;
         }
         .details {
-            background: #f7fafa;
-            border: 1px solid #e3e6e6;
+            background: #0f171e;
+            border: 1px solid #2c3a47;
+            border-left: 3px solid #00a8e1;
             padding: 12px;
-            border-radius: 8px;
+            border-radius: 6px;
             margin-top: 12px;
             font-family: "Amazon Ember Mono", "Courier New", monospace;
             font-size: 12px;
-            color: #37475a;
+            color: #c9d4de;
             line-height: 1.6;
         }
         .action-row {
             margin-top: 14px;
         }
         .action-button {
-            border: 1px solid #888c8c;
-            background: linear-gradient(180deg, #f7f8fa 0%, #e7e9ec 100%);
-            border-radius: 99px;
-            padding: 7px 14px;
-            color: #0f1111;
+            border: none;
+            background: #00a8e1;
+            border-radius: 4px;
+            padding: 9px 18px;
+            color: #0f171e;
+            font-family: inherit;
             font-size: 13px;
             font-weight: 700;
+            cursor: pointer;
+        }
+        .action-button:hover {
+            background: #33bdec;
+        }
+        .footnote {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #aab7c4;
         }
     </style>
 </head>
 <body>
     <div class="frame">
-        <h1>CAM-482: Amazon-Style Slack Alert Mockup</h1>
+        <h1>CAM-482: Prime Video-Style Slack Alert Mockup</h1>
         <div class="slack-message">
             <div class="header">
                 <div class="bot-icon"></div>
@@ -125,8 +145,8 @@
                 <button class="action-button">View Camera Timeline</button>
             </div>
         </div>
-        <p style="margin-top:20px; font-size:12px; color:#565959;">This static HTML mockup uses an Amazon-like visual style while preserving the original alert content.</p>
-        <p style="margin-top:6px; font-size:12px; color:#565959;">Designed for clearer Slack notification readability and triage flow.</p>
+        <p class="footnote">This static HTML mockup uses a Prime Video-like visual style while preserving the original alert content.</p>
+        <p class="footnote" style="margin-top:6px;">Designed for clearer Slack notification readability and triage flow.</p>
     </div>
 </body>
 </html>
