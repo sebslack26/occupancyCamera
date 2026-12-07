@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Slack Alert Mockup</title>
+    <style>
+        body { font-family: Slack's Lato, sans-serif; background: #1a1d21; color: #d1d2d3; }
+        .slack-message { max-width: 600px; margin: 20px auto; background: #222529; border-radius: 8px; padding: 16px; }
+        .header { font-weight: bold; color: #e01e5a; }
+        .body { margin-top: 8px; }
+    </style>
+</head>
+<body>
+    <div class="slack-message">
+        <div class="header">🚨 Motion Detected - High Confidence</div>
+        <div class="body">
+            Camera: <strong>Front Door</strong><br>
+            Confidence: 92%<br>
+            Time: 2026-12-07 19:43<br>
+            <em>Alert sent after 2 consecutive detections (hysteresis)</em>
+        </div>
+    </div>
+</body>
+</html>
