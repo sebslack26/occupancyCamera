@@ -3,37 +3,129 @@
 <head>
     <title>Slack Alert Mockup - CAM-482</title>
     <style>
-        body { font-family: Slack's font, sans-serif; background: #1a1d21; color: #d1d2d3; padding: 20px; }
-        .slack-message { max-width: 600px; background: #222529; border-radius: 8px; padding: 16px; border: 1px solid #42454a; }
-        .header { display: flex; align-items: center; margin-bottom: 12px; }
-        .bot-icon { width: 36px; height: 36px; background: #36c5f0; border-radius: 4px; margin-right: 12px; }
-        .alert-title { font-weight: 700; font-size: 15px; }
-        .alert-body { font-size: 14px; line-height: 1.4; }
-        .details { background: #2c2f33; padding: 12px; border-radius: 4px; margin-top: 12px; font-family: monospace; font-size: 13px; }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #eaeded;
+            color: #0f1111;
+            margin: 0;
+            padding: 24px;
+        }
+        .frame {
+            max-width: 760px;
+            margin: 0 auto;
+        }
+        .slack-message {
+            max-width: 620px;
+            background: #ffffff;
+            border: 1px solid #d5d9d9;
+            border-radius: 8px;
+            padding: 18px;
+            box-shadow: 0 1px 3px rgba(15, 17, 17, 0.1);
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+        .bot-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(180deg, #232f3e 0%, #131a22 100%);
+            border-radius: 6px;
+            margin-right: 12px;
+            position: relative;
+        }
+        .bot-icon::after {
+            content: "";
+            position: absolute;
+            width: 18px;
+            height: 3px;
+            border-radius: 2px;
+            background: #ff9900;
+            left: 9px;
+            top: 16px;
+        }
+        .alert-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #111111;
+            margin: 0;
+        }
+        .meta {
+            font-size: 12px;
+            color: #565959;
+            margin-top: 2px;
+        }
+        .alert-body {
+            font-size: 14px;
+            line-height: 1.5;
+            color: #0f1111;
+        }
+        .alert-body p {
+            margin: 0 0 8px;
+        }
+        .alert-chip {
+            display: inline-block;
+            margin-top: 6px;
+            background: #f0f2f2;
+            border: 1px solid #d5d9d9;
+            border-radius: 999px;
+            padding: 3px 10px;
+            font-size: 12px;
+            color: #37475a;
+        }
+        .details {
+            background: #f7fafa;
+            border: 1px solid #e3e6e6;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 12px;
+            font-family: "Amazon Ember Mono", "Courier New", monospace;
+            font-size: 12px;
+            color: #37475a;
+            line-height: 1.6;
+        }
+        .action-row {
+            margin-top: 14px;
+        }
+        .action-button {
+            border: 1px solid #888c8c;
+            background: linear-gradient(180deg, #f7f8fa 0%, #e7e9ec 100%);
+            border-radius: 99px;
+            padding: 7px 14px;
+            color: #0f1111;
+            font-size: 13px;
+            font-weight: 700;
+        }
     </style>
 </head>
 <body>
-    <h1>CAM-482: Self-Contained Slack Alert Mockup</h1>
-    <div class="slack-message">
-        <div class="header">
-            <div class="bot-icon"></div>
-            <div>
-                <div class="alert-title">🚨 Camera Anomaly Alert</div>
-                <div style="font-size:12px; color:#a0a0a0;">CAM-482 Bot • just now</div>
+    <div class="frame">
+        <h1>CAM-482: Amazon-Style Slack Alert Mockup</h1>
+        <div class="slack-message">
+            <div class="header">
+                <div class="bot-icon"></div>
+                <div>
+                    <p class="alert-title">Camera Anomaly Alert</p>
+                    <div class="meta">CAM-482 Bot | just now</div>
+                </div>
+            </div>
+            <div class="alert-body">
+                <p><strong>High confidence anomaly detected</strong> on <strong>Camera-03</strong> (conf: 0.92)</p>
+                <p>Triggered after hysteresis window of 3</p>
+                <span class="alert-chip">Per-camera limit reached: 10/10 alerts sent</span>
+            </div>
+            <div class="details">
+                camera_id: cam03<br>
+                confidence: 0.92<br>
+                threshold: 0.75<br>
+                total_alerts: 5
+            </div>
+            <div class="action-row">
+                <button class="action-button">View Camera Timeline</button>
             </div>
         </div>
-        <div class="alert-body">
-            High confidence anomaly detected on <strong>Camera-03</strong> (conf: 0.92)<br>
-            <strong>Triggered after hysteresis window of 3</strong><br>
-            Per-camera limit: 10/10 alerts sent
-        </div>
-        <div class="details">
-            camera_id: cam03<br>
-            confidence: 0.92<br>
-            threshold: 0.75<br>
-            total_alerts: 5
-        </div>
+        <p style="margin-top:20px; font-size:12px; color:#565959;">This static HTML mockup uses an Amazon-like visual style while preserving the original alert content.</p>
     </div>
-    <p style="margin-top:20px; font-size:12px; color:#888;">This is a static, self-contained HTML mockup of the Slack alert for the updated prototype.</p>
 </body>
 </html>
