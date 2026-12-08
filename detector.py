@@ -1,41 +1,60 @@
 import time
 
 class CameraAnomalyDetector:
-    def __init__(self, confidence_threshold=0.75, per_camera_limit=10, hysteresis_window=3):
+    def __init__(
+        self,
+        confidence_threshold=0.75,
+        per_camera_limit=10,
+        per_camera_limits=None,
+        hysteresis_ratio=0.9,
+    ):
         self.confidence_threshold = confidence_threshold
         self.per_camera_limit = per_camera_limit
-        self.hysteresis_window = hysteresis_window
-        self.camera_states = {}  # camera_id -> {'count': int, 'recent_confidences': list}
+        self.per_camera_limits = per_camera_limits or {}
+        self.hysteresis_ratio = hysteresis_ratio
+        self.camera_states = {}  # camera_id -> {'count': int, 'alert_active': bool}
 
-    def process_event(self, camera_id, confidence, timestamp=None):
+    def _camera_limit(self, camera_id):
+        return self.per_camera_limits.get(camera_id, self.per_camera_limit)
+
+    def _reset_limit(self, limit):
+        return limit * self.hysteresis_ratio
+
+    def process_event(self, camera_id, occupancy_count, confidence, timestamp=None):
         if timestamp is None:
             timestamp = time.time()
-        
+
         if camera_id not in self.camera_states:
-            self.camera_states[camera_id] = {'count': 0, 'recent_confidences': []}
-        
+            self.camera_states[camera_id] = {'count': 0, 'alert_active': False}
+
         state = self.camera_states[camera_id]
-        
-        # Apply confidence threshold
+        limit = self._camera_limit(camera_id)
+
+        # Ignore low-confidence events entirely.
         if confidence < self.confidence_threshold:
-            state['recent_confidences'] = []
             return False
-        
-        # Hysteresis: require consecutive high confidence
-        state['recent_confidences'].append(confidence)
-        if len(state['recent_confidences']) > self.hysteresis_window:
-            state['recent_confidences'].pop(0)
-        
-        if len(state['recent_confidences']) < self.hysteresis_window or min(state['recent_confidences']) < self.confidence_threshold:
+
+        # Hysteresis: once an alert is active, we do not re-trigger until the
+        # occupancy drops to 90% of the limit (configurable via hysteresis_ratio).
+        if state['alert_active']:
+            if occupancy_count <= self._reset_limit(limit):
+                state['alert_active'] = False
             return False
-        
-        # Per-camera limit
-        if state['count'] >= self.per_camera_limit:
+
+        if occupancy_count < limit:
             return False
-        
+
         state['count'] += 1
-        state['recent_confidences'] = []  # reset after alert
+        state['alert_active'] = True
+        state['last_triggered_at'] = timestamp
         return True
 
     def get_stats(self):
-        return {cam: {'alerts': s['count']} for cam, s in self.camera_states.items()}
+        return {
+            cam: {
+                'alerts': s['count'],
+                'limit': self._camera_limit(cam),
+                'alert_active': s['alert_active'],
+            }
+            for cam, s in self.camera_states.items()
+        }

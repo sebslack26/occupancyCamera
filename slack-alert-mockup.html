@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Slack Alert Mockup - CAM-482</title>
+    <title>Slack Alert Mockup - AC-2</title>
     <style>
         body { font-family: Slack's font, sans-serif; background: #1a1d21; color: #d1d2d3; padding: 20px; }
         .slack-message { max-width: 600px; background: #222529; border-radius: 8px; padding: 16px; border: 1px solid #42454a; }
@@ -13,25 +13,28 @@
     </style>
 </head>
 <body>
-    <h1>CAM-482: Self-Contained Slack Alert Mockup</h1>
+    <h1>AC-2: Self-Contained Slack Alert Mockup</h1>
     <div class="slack-message">
         <div class="header">
             <div class="bot-icon"></div>
             <div>
                 <div class="alert-title">🚨 Camera Anomaly Alert</div>
-                <div style="font-size:12px; color:#a0a0a0;">CAM-482 Bot • just now</div>
+                <div style="font-size:12px; color:#a0a0a0;">Occupancy Bot • just now</div>
             </div>
         </div>
         <div class="alert-body">
-            High confidence anomaly detected on <strong>Camera-03</strong> (conf: 0.92)<br>
-            <strong>Triggered after hysteresis window of 3</strong><br>
-            Per-camera limit: 10/10 alerts sent
+            High-confidence occupancy anomaly on <strong>Camera-03</strong> (confidence: 0.92).<br>
+            Triggered at limit <strong>12</strong>; re-arm threshold is <strong>10.8</strong> (90% hysteresis).<br>
+            Alert state: <strong>ACTIVE</strong>
         </div>
         <div class="details">
-            camera_id: cam03<br>
+            camera_id: cam-03<br>
+            occupancy_count: 13<br>
+            camera_limit: 12<br>
+            reset_limit(90%): 10.8<br>
             confidence: 0.92<br>
-            threshold: 0.75<br>
-            total_alerts: 5
+            confidence_threshold: 0.80<br>
+            total_alerts_sent: 5
         </div>
     </div>
     <p style="margin-top:20px; font-size:12px; color:#888;">This is a static, self-contained HTML mockup of the Slack alert for the updated prototype.</p>
