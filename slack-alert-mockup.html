@@ -1,131 +1,51 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Slack Alert Mockup - CAM-482</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix-Style Detection Alert</title>
     <style>
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: #eaeded;
-            color: #0f1111;
-            margin: 0;
-            padding: 24px;
-        }
-        .frame {
-            max-width: 760px;
-            margin: 0 auto;
-        }
-        .slack-message {
-            max-width: 620px;
-            background: #ffffff;
-            border: 1px solid #d5d9d9;
-            border-radius: 8px;
-            padding: 18px;
-            box-shadow: 0 1px 3px rgba(15, 17, 17, 0.1);
-        }
-        .header {
-            display: flex;
-            align-items: center;
-            margin-bottom: 14px;
-        }
-        .bot-icon {
-            width: 36px;
-            height: 36px;
-            background: linear-gradient(180deg, #232f3e 0%, #131a22 100%);
-            border-radius: 6px;
-            margin-right: 12px;
-            position: relative;
-        }
-        .bot-icon::after {
-            content: "";
-            position: absolute;
-            width: 18px;
-            height: 3px;
-            border-radius: 2px;
-            background: #ff9900;
-            left: 9px;
-            top: 16px;
-        }
-        .alert-title {
-            font-size: 16px;
-            font-weight: 700;
-            color: #111111;
-            margin: 0;
-        }
-        .meta {
-            font-size: 12px;
-            color: #565959;
-            margin-top: 2px;
-        }
-        .alert-body {
-            font-size: 14px;
-            line-height: 1.5;
-            color: #0f1111;
-        }
-        .alert-body p {
-            margin: 0 0 8px;
-        }
-        .alert-chip {
-            display: inline-block;
-            margin-top: 6px;
-            background: #f0f2f2;
-            border: 1px solid #d5d9d9;
-            border-radius: 999px;
-            padding: 3px 10px;
-            font-size: 12px;
-            color: #37475a;
-        }
-        .details {
-            background: #f7fafa;
-            border: 1px solid #e3e6e6;
-            padding: 12px;
-            border-radius: 8px;
-            margin-top: 12px;
-            font-family: "Amazon Ember Mono", "Courier New", monospace;
-            font-size: 12px;
-            color: #37475a;
-            line-height: 1.6;
-        }
-        .action-row {
-            margin-top: 14px;
-        }
-        .action-button {
-            border: 1px solid #888c8c;
-            background: linear-gradient(180deg, #f7f8fa 0%, #e7e9ec 100%);
-            border-radius: 99px;
-            padding: 7px 14px;
-            color: #0f1111;
-            font-size: 13px;
-            font-weight: 700;
-        }
+        @import url('https://fonts.googleapis.com/css2?family=Netflix+Sans:wght@400;700&amp;display=swap');
+        body { font-family: 'Netflix Sans', system-ui, sans-serif; background: #141414; color: #fff; margin: 0; padding: 40px 20px; }
+        .slack-message { max-width: 520px; margin: 0 auto; background: #181818; border-radius: 8px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.6); border: 1px solid #333; }
+        .header { display: flex; align-items: center; margin-bottom: 16px; border-bottom: 1px solid #333; padding-bottom: 12px; }
+        .bot-icon { width: 42px; height: 42px; background: #e50914; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 22px; margin-right: 14px; }
+        .bot-name { font-weight: 700; color: #fff; font-size: 18px; letter-spacing: 0.5px; }
+        .timestamp { color: #888; font-size: 13px; margin-left: 10px; }
+        .alert-box { background: #222; border-left: 6px solid #e50914; padding: 16px 20px; margin: 16px 0; border-radius: 6px; }
+        .alert-title { font-weight: 700; color: #fff; margin-bottom: 12px; font-size: 17px; }
+        .alert-details { font-size: 15px; line-height: 1.7; }
+        .detail-row { margin: 7px 0; display: flex; }
+        .label { color: #999; min-width: 100px; font-weight: 400; }
+        .value { color: #fff; font-weight: 500; }
+        .footer { font-size: 13px; color: #888; margin-top: 16px; padding-top: 12px; border-top: 1px solid #333; }
+        .action-btn { background: #e50914; color: #fff; border: none; padding: 10px 20px; border-radius: 4px; font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 10px; letter-spacing: 0.5px; }
+        .action-btn:hover { background: #f40612; }
     </style>
 </head>
 <body>
-    <div class="frame">
-        <h1>CAM-482: Amazon-Style Slack Alert Mockup</h1>
-        <div class="slack-message">
-            <div class="header">
-                <div class="bot-icon"></div>
-                <div>
-                    <p class="alert-title">Camera Anomaly Alert</p>
-                    <div class="meta">CAM-482 Bot | just now</div>
-                </div>
-            </div>
-            <div class="alert-body">
-                <p><strong>High confidence anomaly detected</strong> on <strong>Camera-03</strong> (conf: 0.92)</p>
-                <p>Triggered after hysteresis window of 3</p>
-                <span class="alert-chip">Per-camera limit reached: 10/10 alerts sent</span>
-            </div>
-            <div class="details">
-                camera_id: cam03<br>
-                confidence: 0.92<br>
-                threshold: 0.75<br>
-                total_alerts: 5
-            </div>
-            <div class="action-row">
-                <button class="action-button">View Camera Timeline</button>
+    <div class="slack-message">
+        <div class="header">
+            <div class="bot-icon">N</div>
+            <div>
+                <span class="bot-name">Security Bot</span>
+                <span class="timestamp">12:23 PM</span>
             </div>
         </div>
-        <p style="margin-top:20px; font-size:12px; color:#565959;">This static HTML mockup uses an Amazon-like visual style while preserving the original alert content.</p>
+        <div class="alert-box">
+            <div class="alert-title">🚨 HIGH CONFIDENCE DETECTION ALERT</div>
+            <div class="alert-details">
+                <div class="detail-row"><span class="label">Camera:</span> <span class="value">Front Entrance (cam1)</span></div>
+                <div class="detail-row"><span class="label">Object:</span> <span class="value">Person</span></div>
+                <div class="detail-row"><span class="label">Confidence:</span> <span class="value">92% (threshold: 80%)</span></div>
+                <div class="detail-row"><span class="label">Time:</span> <span class="value">2026-12-08 12:23:00</span></div>
+                <div class="detail-row"><span class="label">Hysteresis:</span> <span class="value">Cooldown active (60s)</span></div>
+            </div>
+        </div>
+        <button class="action-btn">ACKNOWLEDGE ALERT</button>
+        <div class="footer">
+            Per-camera limit: 5 alerts/day • Triggered after confidence + hysteresis checks.
+        </div>
     </div>
 </body>
 </html>
