@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Slack Alert Mockup - AC-2</title>
+    <style>
+        body { font-family: Slack's Lato, sans-serif; background: #f8f8f8; padding: 20px; }
+        .slack-message { background: white; border: 1px solid #ddd; border-radius: 8px; max-width: 500px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .header { display: flex; align-items: center; margin-bottom: 12px; }
+        .bot-icon { width: 36px; height: 36px; background: #36c5f0; border-radius: 4px; margin-right: 12px; }
+        .bot-name { font-weight: bold; color: #1d1c1d; }
+        .timestamp { color: #616061; font-size: 12px; margin-left: 8px; }
+        .alert-title { font-weight: bold; color: #e01e5a; margin-bottom: 8px; }
+        .details { color: #1d1c1d; font-size: 15px; line-height: 1.4; }
+        .confidence { color: #2eb67d; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="slack-message">
+        <div class="header">
+            <div class="bot-icon"></div>
+            <div>
+                <span class="bot-name">SecurityBot</span>
+                <span class="timestamp">7:40 PM</span>
+            </div>
+        </div>
+        <div class="alert-title">🚨 High Confidence Detection Alert</div>
+        <div class="details">
+            Camera: <strong>cam1</strong><br>
+            Confidence: <span class="confidence">92%</span> (above threshold 70%)<br>
+            Hysteresis state: ON<br>
+            Alerts this hour: 3/5<br>
+            <em>Per-camera limit not exceeded. Alert sent.</em>
+        </div>
+    </div>
+</body>
+</html>
