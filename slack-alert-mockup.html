@@ -4,9 +4,9 @@
     <title>Slack Alert Mockup - CAM-482</title>
     <style>
         body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: #eaeded;
-            color: #0f1111;
+            font-family: "Netflix Sans", "Helvetica Neue", Arial, Helvetica, sans-serif;
+            background: radial-gradient(circle at top, #262626 0%, #111111 48%, #0b0b0b 100%);
+            color: #f5f5f1;
             margin: 0;
             padding: 24px;
         }
@@ -16,11 +16,12 @@
         }
         .slack-message {
             max-width: 620px;
-            background: #ffffff;
-            border: 1px solid #d5d9d9;
-            border-radius: 8px;
+            background: linear-gradient(180deg, #1d1d1d 0%, #141414 100%);
+            border: 1px solid #2e2e2e;
+            border-left: 4px solid #e50914;
+            border-radius: 10px;
             padding: 18px;
-            box-shadow: 0 1px 3px rgba(15, 17, 17, 0.1);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
         }
         .header {
             display: flex;
@@ -30,36 +31,49 @@
         .bot-icon {
             width: 36px;
             height: 36px;
-            background: linear-gradient(180deg, #232f3e 0%, #131a22 100%);
+            background: linear-gradient(180deg, #2a2a2a 0%, #181818 100%);
             border-radius: 6px;
             margin-right: 12px;
             position: relative;
+            border: 1px solid #3a3a3a;
         }
         .bot-icon::after {
-            content: "";
+            content: "N";
             position: absolute;
-            width: 18px;
-            height: 3px;
-            border-radius: 2px;
-            background: #ff9900;
-            left: 9px;
-            top: 16px;
+            color: #e50914;
+            font-size: 19px;
+            font-weight: 900;
+            left: 11px;
+            top: 5px;
         }
         .alert-title {
             font-size: 16px;
             font-weight: 700;
-            color: #111111;
+            color: #ffffff;
             margin: 0;
         }
         .meta {
             font-size: 12px;
-            color: #565959;
+            color: #b3b3b3;
             margin-top: 2px;
+        }
+        .status-pill {
+            display: inline-block;
+            margin-left: 8px;
+            border-radius: 999px;
+            border: 1px solid #722127;
+            background: #3a1113;
+            color: #ff5f68;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            padding: 1px 7px;
+            vertical-align: middle;
         }
         .alert-body {
             font-size: 14px;
             line-height: 1.5;
-            color: #0f1111;
+            color: #f5f5f1;
         }
         .alert-body p {
             margin: 0 0 8px;
@@ -67,47 +81,54 @@
         .alert-chip {
             display: inline-block;
             margin-top: 6px;
-            background: #f0f2f2;
-            border: 1px solid #d5d9d9;
+            background: rgba(229, 9, 20, 0.14);
+            border: 1px solid rgba(229, 9, 20, 0.45);
             border-radius: 999px;
             padding: 3px 10px;
             font-size: 12px;
-            color: #37475a;
+            color: #ff9ca2;
         }
         .details {
-            background: #f7fafa;
-            border: 1px solid #e3e6e6;
+            background: #0f0f0f;
+            border: 1px solid #2e2e2e;
+            border-left: 3px solid #e50914;
             padding: 12px;
             border-radius: 8px;
             margin-top: 12px;
-            font-family: "Amazon Ember Mono", "Courier New", monospace;
+            font-family: "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
             font-size: 12px;
-            color: #37475a;
+            color: #c9c9c9;
             line-height: 1.6;
         }
         .action-row {
             margin-top: 14px;
         }
         .action-button {
-            border: 1px solid #888c8c;
-            background: linear-gradient(180deg, #f7f8fa 0%, #e7e9ec 100%);
-            border-radius: 99px;
+            border: 1px solid #e50914;
+            background: linear-gradient(180deg, #f6121d 0%, #c30710 100%);
+            border-radius: 4px;
             padding: 7px 14px;
-            color: #0f1111;
+            color: #ffffff;
             font-size: 13px;
             font-weight: 700;
+            cursor: pointer;
+            transition: transform 120ms ease, box-shadow 120ms ease;
+        }
+        .action-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(229, 9, 20, 0.35);
         }
     </style>
 </head>
 <body>
     <div class="frame">
-        <h1>CAM-482: Amazon-Style Slack Alert Mockup</h1>
+        <h1>CAM-482: Netflix-Style Slack Alert Mockup</h1>
         <div class="slack-message">
             <div class="header">
                 <div class="bot-icon"></div>
                 <div>
                     <p class="alert-title">Camera Anomaly Alert</p>
-                    <div class="meta">CAM-482 Bot | just now</div>
+                    <div class="meta">CAM-482 Bot | just now <span class="status-pill">LIVE</span></div>
                 </div>
             </div>
             <div class="alert-body">
@@ -125,7 +146,7 @@
                 <button class="action-button">View Camera Timeline</button>
             </div>
         </div>
-        <p style="margin-top:20px; font-size:12px; color:#565959;">This static HTML mockup uses an Amazon-like visual style while preserving the original alert content.</p>
+        <p style="margin-top:20px; font-size:12px; color:#8c8c8c;">This static HTML mockup uses a Netflix-inspired visual style while preserving the original alert content.</p>
     </div>
 </body>
 </html>
