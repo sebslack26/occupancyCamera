@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Slack Alert Mockup</title>
+    <style>
+        body { font-family: Slack's Lato, sans-serif; background: #f8f8f8; padding: 20px; }
+        .slack-message { max-width: 500px; background: white; border: 1px solid #ddd; border-radius: 8px; padding: 16px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .header { display: flex; align-items: center; margin-bottom: 12px; }
+        .avatar { width: 36px; height: 36px; background: #4a154b; border-radius: 4px; margin-right: 12px; }
+        .title { font-weight: bold; color: #1d1c1d; }
+        .subtitle { color: #616061; font-size: 12px; }
+        .content { color: #1d1c1d; line-height: 1.5; }
+        .alert-box { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px; margin: 12px 0; }
+        .details { font-size: 13px; color: #616061; }
+    </style>
+</head>
+<body>
+    <div class="slack-message">
+        <div class="header">
+            <div class="avatar"></div>
+            <div>
+                <div class="title">Security Bot</div>
+                <div class="subtitle">in #alerts • just now</div>
+            </div>
+        </div>
+        <div class="content">
+            <strong>🚨 High Confidence Detection Alert</strong>
+            <div class="alert-box">
+                Camera: cam1<br>
+                Confidence: 0.92 (threshold: 0.8)<br>
+                Time: 2026-12-08 11:00:00
+            </div>
+            <div class="details">
+                Per-camera limit: 3/3 used • Hysteresis active
+            </div>
+        </div>
+    </div>
+</body>
+</html>
