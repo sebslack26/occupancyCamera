@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix-Style Slack Alert • AC-2</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Netflix+Sans:wght@400;700&amp;display=swap');
+        
+        :root {
+            --netflix-red: #e50914;
+        }
+        
+        body {
+            font-family: 'Netflix Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(#141414, #000000);
+            color: #fff;
+            margin: 0;
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            max-width: 620px;
+            width: 100%;
+        }
+        
+        .netflix-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .netflix-logo {
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--netflix-red);
+            letter-spacing: -2px;
+            margin-bottom: 8px;
+        }
+        
+        .subtitle {
+            color: #808080;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+        
+        .slack-alert {
+            background: #181818;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+            border: 1px solid #333;
+        }
+        
+        .alert-header {
+            background: linear-gradient(to right, #141414, #1f1f1f);
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border-bottom: 1px solid #333;
+        }
+        
+        .bot-avatar {
+            width: 52px;
+            height: 52px;
+            background: var(--netflix-red);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 4px 12px rgba(229, 9, 20, 0.3);
+        }
+        
+        .header-content h1 {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        
+        .header-content .meta {
+            color: #808080;
+            font-size: 13px;
+            margin-top: 2px;
+        }
+        
+        .alert-body {
+            padding: 28px 24px;
+        }
+        
+        .detection-card {
+            background: #222;
+            border-radius: 8px;
+            padding: 20px;
+            border-left: 5px solid var(--netflix-red);
+            margin-bottom: 24px;
+        }
+        
+        .detection-card h3 {
+            margin: 0 0 16px 0;
+            font-size: 15px;
+            color: #e5e5e5;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+        
+        .metric-label {
+            color: #999;
+        }
+        
+        .metric-value {
+            font-weight: 600;
+            color: #fff;
+        }
+        
+        .confidence-bar {
+            height: 6px;
+            background: #333;
+            border-radius: 3px;
+            margin-top: 4px;
+            overflow: hidden;
+        }
+        
+        .confidence-fill {
+            height: 100%;
+            background: linear-gradient(to right, #e50914, #ff4d4d);
+            width: 92%;
+            border-radius: 3px;
+        }
+        
+        .status-badges {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .badge {
+            background: #333;
+            color: #ccc;
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .badge.success {
+            background: #14532d;
+            color: #4ade80;
+        }
+        
+        .alert-footer {
+            padding: 20px 24px;
+            background: #141414;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .btn-primary {
+            background: var(--netflix-red);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: #333;
+            color: #fff;
+        }
+        
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="netflix-header">
+            <div class="netflix-logo">NETFLIX</div>
+            <div class="subtitle">SECURITY • AC-2 PROTOTYPE</div>
+        </div>
+        
+        <div class="slack-alert">
+            <!-- Header -->
+            <div class="alert-header">
+                <div class="bot-avatar">🛡️</div>
+                <div class="header-content">
+                    <h1>Security Alert</h1>
+                    <div class="meta">Security Bot • just now</div>
+                </div>
+            </div>
+            
+            <div class="alert-body">
+                <div class="detection-card">
+                    <h3>🚨 HIGH CONFIDENCE DETECTION</h3>
+                    
+                    <div class="metric">
+                        <span class="metric-label">Camera</span>
+                        <span class="metric-value">Front Door • cam1</span>
+                    </div>
+                    
+                    <div class="metric">
+                        <span class="metric-label">Confidence</span>
+                        <span class="metric-value">92%</span>
+                    </div>
+                    <div class="confidence-bar">
+                        <div class="confidence-fill"></div>
+                    </div>
+                    
+                    <div class="metric" style="margin-top: 16px;">
+                        <span class="metric-label">Timestamp</span>
+                        <span class="metric-value">Dec 9, 2026 • 18:20:54</span>
+                    </div>
+                </div>
+                
+                <div class="status-badges">
+                    <div class="badge success">✓ Threshold passed (0.8)</div>
+                    <div class="badge">Hysteresis: 12s since last</div>
+                    <div class="badge">1/3 alerts today</div>
+                </div>
+            </div>
+            
+            <div class="alert-footer">
+                <button class="btn btn-primary" onclick="simulateReview()">Review Footage</button>
+                <button class="btn btn-secondary" onclick="simulateDismiss()">Dismiss</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function simulateReview() {
+            const btn = event.currentTarget;
+            const originalText = event.target.innerText;
+            event.target.innerText = 'Opening in Netflix Player...';
+            setTimeout(() => {
+                alert('🎥 Footage opened in cinematic Netflix-style player (mock)');
+                event.target.innerText = originalText;
+            }, 800);
+        }
+        
+        function simulateDismiss() {
+            const alertEl = document.querySelector('.slack-alert');
+            alertEl.style.transition = 'all 0.4s ease';
+            alertEl.style.opacity = '0';
+            alertEl.style.transform = 'translateY(20px)';
+            setTimeout(() => {
+                alertEl.style.display = 'none';
+                const msg = document.createElement('div');
+                msg.style.cssText = 'text-align:center;color:#666;margin-top:40px;';
+                msg.innerHTML = 'Alert dismissed. <span style="color:#e50914;cursor:pointer" onclick="location.reload()">Reset demo</span>';
+                document.querySelector('.container').appendChild(msg);
+            }, 420);
+        }
+    </script>
+</body>
+</html>
