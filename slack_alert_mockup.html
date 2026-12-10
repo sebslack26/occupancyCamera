@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Slack Alert Mockup - AC-2</title>
+    <style>
+        body { font-family: Slack's Lato, sans-serif; background: #1a1d21; color: #d1d2d3; margin: 0; padding: 20px; }
+        .slack-message { background: #222529; border-radius: 8px; padding: 12px; max-width: 500px; border-left: 4px solid #e01e5a; }
+        .header { display: flex; align-items: center; margin-bottom: 8px; }
+        .icon { width: 36px; height: 36px; background: #e01e5a; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; }
+        .title { margin-left: 12px; font-weight: 600; }
+        .content { font-size: 15px; line-height: 1.4; }
+        .details { margin-top: 8px; font-size: 13px; color: #a0a0a2; }
+        .button { background: #007a5a; color: white; padding: 6px 12px; border-radius: 4px; display: inline-block; margin-top: 8px; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <h2>Self-contained Slack Alert Mockup</h2>
+    <div class="slack-message">
+        <div class="header">
+            <div class="icon">🚨</div>
+            <div class="title">Security Alert - Camera Detection</div>
+        </div>
+        <div class="content">
+            High confidence detection: <strong>Person</strong> on <strong>Camera-01</strong><br>
+            Confidence: 0.92 | Hysteresis met (2/2)
+        </div>
+        <div class="details">
+            Time: 2026-12-10 21:24 GMT+01<br>
+            Per-camera limit: 5/10 remaining
+        </div>
+        <div class="button">Acknowledge Alert</div>
+    </div>
+</body>
+</html>
