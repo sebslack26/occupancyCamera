@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Slack Alert Mockup - AC-2</title>
+    <style>
+        body { font-family: Slack's Lato, sans-serif; background: #1a1d21; color: #d1d2d3; padding: 20px; }
+        .slack-message { background: #222529; border-radius: 8px; padding: 16px; max-width: 500px; border-left: 4px solid #e01e5a; }
+        .header { font-weight: bold; color: #e01e5a; margin-bottom: 8px; }
+        .body { line-height: 1.4; }
+        .details { font-size: 0.9em; color: #a0a0a0; margin-top: 12px; }
+    </style>
+</head>
+<body>
+    <h2>Self-Contained Slack Alert Mockup</h2>
+    <div class="slack-message">
+        <div class="header">🚨 High Confidence Detection Alert</div>
+        <div class="body">
+            Camera <strong>cam1</strong> detected object with 92% confidence.<br>
+            Threshold: 80% | Hysteresis satisfied | Limit: 5/5
+        </div>
+        <div class="details">
+            Timestamp: 2026-12-10 09:57:00<br>
+            Per-camera limit reached. Action: Alert sent.
+        </div>
+    </div>
+</body>
+</html>
