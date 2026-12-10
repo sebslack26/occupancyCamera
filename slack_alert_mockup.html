@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Slack Alert Mockup</title>
+    <style>
+        body { font-family: Slack's Lato, sans-serif; background: #1a1d21; color: #d1d2d3; }
+        .slack-message { max-width: 500px; margin: 20px auto; background: #222529; border-radius: 8px; padding: 16px; }
+        .header { display: flex; align-items: center; margin-bottom: 12px; }
+        .avatar { width: 36px; height: 36px; background: #36c5f0; border-radius: 4px; margin-right: 12px; }
+        .alert-title { font-weight: bold; color: #fff; }
+        .details { font-size: 14px; line-height: 1.5; }
+        .confidence { color: #2eb67d; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="slack-message">
+        <div class="header">
+            <div class="avatar"></div>
+            <div>
+                <span class="alert-title">Security Alert</span>
+                <span style="color: #888;"> • just now</span>
+            </div>
+        </div>
+        <div class="details">
+            High confidence detection on <strong>Camera 1</strong><br>
+            Confidence: <span class="confidence">92%</span><br>
+            Time: 2026-12-10 20:51<br>
+            <em>Action: Review footage immediately</em>
+        </div>
+    </div>
+</body>
+</html>
