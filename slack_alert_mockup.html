@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slack Alert Mockup - AC-2</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8f9fa; padding: 40px; }
+        .slack-container { max-width: 520px; margin: 0 auto; background: white; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); overflow: hidden; }
+        .slack-header { background: #4a154b; color: white; padding: 12px 16px; display: flex; align-items: center; gap: 8px; }
+        .slack-header::before { content: "🔒"; font-size: 18px; }
+        .slack-body { padding: 16px; }
+        .alert-title { font-weight: 600; font-size: 15px; color: #1d1c1d; margin-bottom: 4px; }
+        .alert-meta { font-size: 13px; color: #616061; margin-bottom: 12px; }
+        .alert-details { background: #f8f9fa; border-left: 4px solid #e01e5a; padding: 12px; margin: 12px 0; font-size: 14px; }
+        .detail-row { display: flex; justify-content: space-between; margin: 4px 0; }
+        .label { color: #616061; }
+        .value { font-weight: 500; color: #1d1c1d; }
+        .slack-footer { padding: 12px 16px; background: #f8f9fa; font-size: 12px; color: #616061; display: flex; align-items: center; gap: 8px; }
+        .button { background: #007a5a; color: white; border: none; padding: 6px 12px; border-radius: 4px; font-size: 13px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="slack-container">
+        <div class="slack-header">
+            <span>Security Alert Bot</span>
+        </div>
+        <div class="slack-body">
+            <div class="alert-title">🚨 High-confidence detection on Camera-03</div>
+            <div class="alert-meta">Posted just now • <span style="color:#007a5a;">@security-team</span></div>
+            
+            <div class="alert-details">
+                <div class="detail-row">
+                    <span class="label">Camera:</span>
+                    <span class="value">CAM-03 (Entrance)</span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">Confidence:</span>
+                    <span class="value">0.92 (threshold: 0.75)</span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">Hysteresis:</span>
+                    <span class="value">Active (cooldown 5m)</span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">Camera limit:</span>
+                    <span class="value">3/10 alerts this hour</span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">Timestamp:</span>
+                    <span class="value">2026-12-10 21:58:42 UTC</span>
+                </div>
+            </div>
+            
+            <p style="margin: 12px 0; font-size: 14px; color: #1d1c1d;">
+                Object detected with high confidence. Review footage and respond accordingly.
+            </p>
+            
+            <button class="button" onclick="simulateAction()">Acknowledge Alert</button>
+        </div>
+        <div class="slack-footer">
+            <span>AC-2 Prototype • Hysteresis + Per-Camera Limits Enabled</span>
+        </div>
+    </div>
+    
+    <script>
+        function simulateAction() {
+            const btn = event.target;
+            btn.textContent = "Acknowledged ✓";
+            btn.style.background = "#2eb67d";
+            setTimeout(() => {
+                alert("Alert acknowledged in prototype. (This is a mockup)");
+                btn.textContent = "Acknowledge Alert";
+                btn.style.background = "#007a5a";
+            }, 1200);
+        }
+        
+        // Demo: simulate real-time update
+        console.log("%c[AC-2] Slack alert mockup loaded - self-contained HTML ready.", "color:#888");
+    </script>
+</body>
+</html>
