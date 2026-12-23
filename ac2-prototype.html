@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AC-2 Prototype: Low-Light Detection with Thresholds</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    .controls { margin-bottom: 20px; }
+    .alert { background: #f8d7da; border: 1px solid #f5c6cb; padding: 10px; border-radius: 5px; max-width: 400px; }
+    .camera { margin: 10px 0; padding: 10px; border: 1px solid #ccc; }
+    button { padding: 8px 16px; }
+    #log { height: 150px; overflow-y: auto; border: 1px solid #ccc; padding: 10px; font-family: monospace; }
+  </style>
+</head>
+<body>
+  <h1>AC-2: Low-Light Detection Prototype</h1>
+  <div class="controls">
+    <label>Global Confidence Threshold: <input type="range" id="globalThresh" min="0" max="100" value="70" oninput="updateThresholds()"> <span id="globalVal">70</span>%</label><br>
+    <label>Hysteresis (90% of limit): <input type="checkbox" id="hysteresis" checked> Enabled</label>
+  </div>
+  <h2>Per-Camera Limits</h2>
+  <div id="cameras">
+    <div class="camera" data-id="cam1">
+      <strong>Camera 1 (Front Door)</strong><br>
+      Limit: <input type="number" value="5" class="limit"> detections<br>
+      Current: <span class="current">0</span><br>
+      <button onclick="simulateDetection('cam1')">Simulate Detection</button>
+    </div>
+    <div class="camera" data-id="cam2">
+      <strong>Camera 2 (Backyard)</strong><br>
+      Limit: <input type="number" value="3" class="limit"> detections<br>
+      Current: <span class="current">0</span><br>
+      <button onclick="simulateDetection('cam2')">Simulate Detection</button>
+    </div>
+  </div>
+  <h2>Slack Alert Mockup</h2>
+  <div id="slackAlert" class="alert" style="display:none;">
+    <strong>🚨 Low-Light Alert</strong><br>
+    Camera: <span id="alertCam"></span><br>
+    Detections: <span id="alertCount"></span> (exceeded limit with confidence > <span id="alertThresh"></span>%)<br>
+    <em>Action: Review footage</em>
+  </div>
+  <h2>Event Log</h2>
+  <div id="log"></div>
+  <script>
+    let state = { cam1: {count:0, limit:5}, cam2: {count:0, limit:3} };
+    function updateThresholds() {
+      document.getElementById('globalVal').innerText = document.getElementById('globalThresh').value;
+    }
+    function simulateDetection(camId) {
+      const globalThresh = parseInt(document.getElementById('globalThresh').value);
+      const hysteresis = document.getElementById('hysteresis').checked;
+      const camEl = document.querySelector(`[data-id="${camId}"]`);
+      const limit = parseInt(camEl.querySelector('.limit').value);
+      const currentEl = camEl.querySelector('.current');
+      let current = state[camId].count;
+      // Simulate low-confidence filter
+      const confidence = Math.random() * 100;
+      if (confidence < globalThresh) {
+        logEvent(`${camId}: Ignored low-confidence detection (${confidence.toFixed(0)}%)`);
+        return;
+      }
+      current++;
+      state[camId].count = current;
+      currentEl.innerText = current;
+      let effectiveLimit = limit;
+      if (hysteresis) effectiveLimit = Math.floor(limit * 0.9);
+      if (current > effectiveLimit) {
+        showSlackAlert(camId, current, globalThresh);
+        logEvent(`${camId}: ALERT triggered! Count=${current} > ${effectiveLimit}`);
+      } else {
+        logEvent(`${camId}: Detection logged (${confidence.toFixed(0)}% conf)`);
+      }
+    }
+    function showSlackAlert(camId, count, thresh) {
+      document.getElementById('slackAlert').style.display = 'block';
+      document.getElementById('alertCam').innerText = camId;
+      document.getElementById('alertCount').innerText = count;
+      document.getElementById('alertThresh').innerText = thresh;
+    }
+    function logEvent(msg) {
+      const log = document.getElementById('log');
+      log.innerHTML += new Date().toLocaleTimeString() + ': ' + msg + '<br>';
+      log.scrollTop = log.scrollHeight;
+    }
+    // Init
+    updateThresholds();
+    logEvent('Prototype initialized with confidence threshold, per-cam limits, hysteresis.');
+  </script>
+</body>
+</html>
